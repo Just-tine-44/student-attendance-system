@@ -1,0 +1,336 @@
+{% extends 'frame.html' %}
+{% block content %}
+<style>
+    .glass-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 32px 0 rgba(13, 148, 136, 0.2);
+    }
+
+    .animated-bg {
+        background: linear-gradient(135deg, #0D9488 0%, #14B8A6 50%, #10B981 100%);
+        background-size: 200% 200%;
+        animation: gradient 15s ease infinite;
+    }
+
+    @keyframes gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .camera-frame {
+        border: 4px solid #14B8A6;
+        box-shadow: 0 0 20px rgba(20, 184, 166, 0.3), inset 0 0 20px rgba(20, 184, 166, 0.1);
+    }
+
+    @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(20, 184, 166, 0.3); }
+        50% { box-shadow: 0 0 30px rgba(20, 184, 166, 0.6); }
+    }
+
+    .capture-btn {
+        animation: pulse-glow 2s ease-in-out infinite;
+    }
+</style>
+
+<div class="min-h-screen animated-bg p-6">
+    <!-- Page Header -->
+    <div class="container mx-auto mb-8">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-white drop-shadow-lg">Register New Student</h1>
+                <p class="text-teal-100 mt-1 font-light">Capture student photo and enter information</p>
+            </div>
+            <a href="{{ url_for('studentslist') }}" class="glass-card hover:bg-white/90 text-teal-900 font-semibold px-6 py-3 rounded-xl shadow-xl transition-all duration-300 flex items-center group border-2 border-teal-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Student List
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Camera Section -->
+            <div class="glass-card rounded-3xl shadow-2xl overflow-hidden">
+                <div class="bg-gradient-to-r from-teal-600 to-emerald-600 p-6">
+                    <h2 class="text-2xl font-bold text-white flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        Camera Capture
+                    </h2>
+                </div>
+                <div class="p-8">
+                    <div class="mb-8 flex justify-center">
+                        <div id="my_camera" class="camera-frame rounded-2xl overflow-hidden bg-gray-900" style="width: 320px; height: 240px;"></div>
+                    </div>
+
+                    <form method="post" action="/addstudent" class="space-y-5">
+                        <div>
+                            <label for="IDNO" class="block text-sm font-bold text-teal-900 mb-2">ID Number</label>
+                            <input type="text" name="IDNO" id="IDNO" required placeholder="Capture photo first to enable fields" disabled
+                                class="w-full px-4 py-3 border-2 border-teal-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all bg-gray-100 cursor-not-allowed">
+                        </div>
+
+                        <div>
+                            <label for="LASTNAME" class="block text-sm font-bold text-teal-900 mb-2">Last Name</label>
+                            <input type="text" name="LASTNAME" id="LASTNAME" required placeholder="Capture photo first to enable fields" disabled
+                                class="w-full px-4 py-3 border-2 border-teal-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all bg-gray-100 cursor-not-allowed">
+                        </div>
+
+                        <div>
+                            <label for="FIRSTNAME" class="block text-sm font-bold text-teal-900 mb-2">First Name</label>
+                            <input type="text" name="FIRSTNAME" id="FIRSTNAME" required placeholder="Capture photo first to enable fields" disabled
+                                class="w-full px-4 py-3 border-2 border-teal-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all bg-gray-100 cursor-not-allowed">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="COURSE" class="block text-sm font-bold text-teal-900 mb-2">Course</label>
+                                <select name="COURSE" id="COURSE" required disabled
+                                    class="w-full px-4 py-3 border-2 border-teal-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all bg-gray-100 cursor-not-allowed">
+                                    <option value="" selected>Capture photo first</option>
+                                    <option value="BSIT">BSIT</option>
+                                    <option value="BSIS">BSIS</option>
+                                    <option value="BSCS">BSCS</option>
+                                    <option value="BSCPE">BSCPE</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="LEVEL" class="block text-sm font-bold text-teal-900 mb-2">Year Level</label>
+                                <select name="LEVEL" id="LEVEL" required disabled
+                                    class="w-full px-4 py-3 border-2 border-teal-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all bg-gray-100 cursor-not-allowed">
+                                    <option value="" selected>Capture photo first</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="button" onclick="take_snapshot()"
+                                class="capture-btn w-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold py-4 rounded-xl shadow-xl transition-all duration-300 flex items-center justify-center transform hover:-translate-y-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                Capture Photo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Preview & Save Section -->
+            <div class="glass-card rounded-3xl shadow-2xl overflow-hidden">
+                <div class="bg-gradient-to-r from-cyan-600 to-teal-600 p-6">
+                    <h2 class="text-2xl font-bold text-white flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                        Preview & Confirm
+                    </h2>
+                </div>
+                <div class="p-8">
+                    <div class="mb-8 flex justify-center">
+                        <div id="results" class="camera-frame rounded-2xl overflow-hidden bg-gray-100 flex items-center justify-center" style="width: 320px; height: 240px;">
+                            <div class="text-center text-gray-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                <p class="text-sm font-medium">Photo preview will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="myform" method="post" action="/addstudent" class="space-y-5">
+                        <div>
+                            <label for="resultId" class="block text-sm font-bold text-teal-900 mb-2">ID Number</label>
+                            <input type="text" name="IDNO" id="resultId" readonly
+                                class="w-full px-4 py-3 bg-teal-50 border-2 border-teal-200 rounded-xl font-semibold text-teal-900 cursor-not-allowed">
+                        </div>
+
+                        <div>
+                            <label for="resultLastName" class="block text-sm font-bold text-teal-900 mb-2">Last Name</label>
+                            <input type="text" name="LASTNAME" id="resultLastName" readonly
+                                class="w-full px-4 py-3 bg-teal-50 border-2 border-teal-200 rounded-xl font-semibold text-teal-900 cursor-not-allowed">
+                        </div>
+
+                        <div>
+                            <label for="resultFirstName" class="block text-sm font-bold text-teal-900 mb-2">First Name</label>
+                            <input type="text" name="FIRSTNAME" id="resultFirstName" readonly
+                                class="w-full px-4 py-3 bg-teal-50 border-2 border-teal-200 rounded-xl font-semibold text-teal-900 cursor-not-allowed">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="resultCourse" class="block text-sm font-bold text-teal-900 mb-2">Course</label>
+                                <input type="text" name="COURSE" id="resultCourse" readonly
+                                    class="w-full px-4 py-3 bg-teal-50 border-2 border-teal-200 rounded-xl font-semibold text-teal-900 cursor-not-allowed">
+                            </div>
+
+                            <div>
+                                <label for="resultLevel" class="block text-sm font-bold text-teal-900 mb-2">Year Level</label>
+                                <input type="text" name="LEVEL" id="resultLevel" readonly
+                                    class="w-full px-4 py-3 bg-teal-50 border-2 border-teal-200 rounded-xl font-semibold text-teal-900 cursor-not-allowed">
+                            </div>
+                        </div>
+
+                        <!-- Hidden field for image data -->
+                        <input type="hidden" name="image" id="image">
+
+                        <div class="pt-4 grid grid-cols-2 gap-4">
+                          <button type="button" onclick="save_snapshot()"
+                          class="bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold py-4 rounded-xl shadow-xl transition-all duration-300 flex items-center justify-center transform hover:-translate-y-1">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                              </svg>
+                              Save Student
+                          </button>
+
+                            <button type="button" onclick="location.href='{{ url_for('studentslist') }}'"
+                                class="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-bold py-4 rounded-xl shadow-xl transition-all duration-300 flex items-center justify-center transform hover:-translate-y-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Auto-hide flash messages after 3 seconds
+        const flashMessages = document.getElementById('flashMessages');
+        if (flashMessages) {
+            setTimeout(function() {
+                flashMessages.style.transition = 'opacity 1s ease-out';
+                flashMessages.style.opacity = '0';
+                setTimeout(function() {
+                    flashMessages.remove();
+                }, 1000);
+            }, 3000);
+        }
+
+        // Add event listeners to update preview when fields change
+        document.getElementById('IDNO').addEventListener('input', updatePreview);
+        document.getElementById('LASTNAME').addEventListener('input', updatePreview);
+        document.getElementById('FIRSTNAME').addEventListener('input', updatePreview);
+        document.getElementById('COURSE').addEventListener('change', updatePreview);
+        document.getElementById('LEVEL').addEventListener('change', updatePreview);
+    });
+
+    // Initialize webcam
+    Webcam.set({
+        width: 320,
+        height: 240,
+        image_format: 'jpeg',
+        jpeg_quality: 90
+    });
+    Webcam.attach('#my_camera');
+
+    // Function to take snapshot
+    function take_snapshot() {
+        // Capture photo
+        Webcam.snap(function(data_uri) {
+            // Display image in results area
+            document.getElementById('results').innerHTML = '<img src="'+data_uri+'" class="w-full h-full object-cover"/>';
+
+            // Store image data in hidden field
+            document.getElementById('image').value = data_uri;
+
+            // Enable all input fields
+            enableFields();
+
+            // Show success message
+            notyf.success('Photo captured! Now fill in the student information.');
+        });
+    }
+
+    // Function to enable input fields after photo capture
+    function enableFields() {
+        var fields = ['IDNO', 'LASTNAME', 'FIRSTNAME', 'COURSE', 'LEVEL'];
+        fields.forEach(function(fieldId) {
+            var field = document.getElementById(fieldId);
+            field.disabled = false;
+            field.classList.remove('bg-gray-100', 'cursor-not-allowed');
+            field.classList.add('bg-white');
+        });
+
+        // Update placeholders
+        document.getElementById('IDNO').placeholder = 'Enter student ID number';
+        document.getElementById('LASTNAME').placeholder = 'Enter last name';
+        document.getElementById('FIRSTNAME').placeholder = 'Enter first name';
+        document.getElementById('COURSE').options[0].text = 'Select course';
+        document.getElementById('LEVEL').options[0].text = 'Select level';
+    }
+
+    // Function to update preview fields when user types
+    function updatePreview() {
+        var idno = document.getElementById('IDNO').value;
+        var lastname = document.getElementById('LASTNAME').value;
+        var firstname = document.getElementById('FIRSTNAME').value;
+        var courseSelect = document.getElementById('COURSE');
+        var levelSelect = document.getElementById('LEVEL');
+
+        // Update preview fields
+        document.getElementById('resultId').value = idno;
+        document.getElementById('resultLastName').value = lastname;
+        document.getElementById('resultFirstName').value = firstname;
+
+        if (courseSelect.selectedIndex > 0) {
+            document.getElementById('resultCourse').value = courseSelect.options[courseSelect.selectedIndex].text;
+        } else {
+            document.getElementById('resultCourse').value = '';
+        }
+
+        if (levelSelect.value) {
+            document.getElementById('resultLevel').value = levelSelect.value;
+        } else {
+            document.getElementById('resultLevel').value = '';
+        }
+    }
+
+    // Function to save snapshot and submit form
+    function save_snapshot() {
+        // Get all preview field values
+        var image = document.getElementById('image').value;
+        var resultId = document.getElementById('resultId').value.trim();
+        var resultLastName = document.getElementById('resultLastName').value.trim();
+        var resultFirstName = document.getElementById('resultFirstName').value.trim();
+        var resultCourse = document.getElementById('resultCourse').value.trim();
+        var resultLevel = document.getElementById('resultLevel').value.trim();
+
+        // Validate photo is captured
+        if (!image) {
+            notyf.error('Please capture a photo before saving!');
+            return;
+        }
+
+        // Validate all fields are filled in preview section
+        if (!resultId || !resultLastName || !resultFirstName || !resultCourse || !resultLevel) {
+            notyf.error('Please complete all fields and capture photo before saving!');
+            return;
+        }
+
+        // All validations passed, submit form
+        document.getElementById('myform').submit();
+    }
+</script>
+{% endblock %}
