@@ -1,5 +1,5 @@
 from sqlite3 import connect, Row
-database: str = "admin.db"
+database: str = "database/admin.db"
 
 
 def dbconnect():

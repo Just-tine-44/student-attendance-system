@@ -217,6 +217,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('studentInfo').innerHTML = `
                     <div class="mb-6">
                         <img src="${imagePath}" alt="Student Picture"
+                             onerror="this.src='/static/icons/profile.jpg'"
                              class="h-48 w-48 object-cover rounded-full border-4 border-teal-500 shadow-2xl mx-auto ring-4 ring-teal-100">
                     </div>
                     <div class="bg-gradient-to-br from-teal-50 to-emerald-50 rounded-2xl p-6 shadow-inner">
